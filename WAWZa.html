@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Color Picker Tool - Abuzar</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #111;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: #1a1a1a;
+      border-radius: 16px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      color: #5DB9EE;
+    }
+
+    .color-display {
+      width: 100%;
+      height: 160px;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      border: 2px solid #333;
+    }
+
+    .picker-area {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      margin-bottom: 1.5rem;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: crosshair;
+      background: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%),
+                  linear-gradient(to bottom, #ffffff 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0) 50%, #000000 100%);
+      background-size: 100% 100%;
+    }
+
+    .picker-pointer {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border: 3px solid white;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .hue-slider {
+      width: 100%;
+      height: 20px;
+      margin: 1rem 0;
+      background: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .values {
+      background: #222;
+      padding: 1rem;
+      border-radius: 10px;
+      margin: 1.5rem 0;
+      font-family: monospace;
+      font-size: 1.1rem;
+    }
+
+    .value-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 0.6rem 0;
+    }
+
+    button {
+      background: #5DB9EE;
+      color: black;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      background: #1e90ff;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 1.5rem;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .color-display {
+        height: 140px;
+      }
+
+      .picker-area {
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Color Picker</h1>
+
+    <div class="color-display" id="colorDisplay"></div>
+
+    <div class="picker-area" id="pickerArea">
+      <div class="picker-pointer" id="pointer"></div>
+    </div>
+
+    <input type="range" min="0" max="360" value="0" class="hue-slider" id="hueSlider">
+
+    <div class="values">
+      <div class="value-row">
+        <span>HEX:</span>
+        <strong id="hexValue">#ffffff</strong>
+      </div>
+      <div class="value-row">
+        <span>RGB:</span>
+        <strong id="rgbValue">rgb(255, 255, 255)</strong>
+      </div>
+      <div class="value-row">
+        <span>HSL:</span>
+        <strong id="hslValue">hsl(0, 0%, 100%)</strong>
+      </div>
+    </div>
+
+    <button id="copyBtn">Copy HEX</button>
+  </div>
+
+  <script>
+    const pickerArea = document.getElementById('pickerArea');
+    const pointer = document.getElementById('pointer');
+    const colorDisplay = document.getElementById('colorDisplay');
+    const hueSlider = document.getElementById('hueSlider');
+    const hexValue = document.getElementById('hexValue');
+    const rgbValue = document.getElementById('rgbValue');
+    const hslValue = document.getElementById('hslValue');
+    const copyBtn = document.getElementById('copyBtn');
+
+    let hue = 0;
+    let saturation = 100;
+    let lightness = 50;
+
+    function updateColor(x, y) {
+      const rect = pickerArea.getBoundingClientRect();
+      saturation = (x / rect.width) * 100;
+      lightness = 100 - (y / rect.height) * 100;
+
+      const color = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+      colorDisplay.style.background = color;
+      pointer.style.left = `${x}px`;
+      pointer.style.top = `${y}px`;
+      pointer.style.background = color;
+
+      updateValues();
+    }
+
+    function updateValues() {
+      const hsl = `hsl(${hue}, ${Math.round(saturation)}%, ${Math.round(lightness)}%)`;
+
+      // HSL to RGB
+      let c = (1 - Math.abs(2 * (lightness/100) - 1)) * (saturation/100);
+      let x = c * (1 - Math.abs((hue / 60) % 2 - 1));
+      let m = (lightness/100) - c/2;
+
+      let r, g, b;
+      if (hue < 60)      { r = c; g = x; b = 0; }
+      else if (hue < 120) { r = x; g = c; b = 0; }
+      else if (hue < 180) { r = 0; g = c; b = x; }
+      else if (hue < 240) { r = 0; g = x; b = c; }
+      else if (hue < 300) { r = x; g = 0; b = c; }
+      else                { r = c; g = 0; b = x; }
+
+      r = Math.round((r + m) * 255);
+      g = Math.round((g + m) * 255);
+      b = Math.round((b + m) * 255);
+
+      const rgb = `rgb(${r}, ${g}, ${b})`;
+      const hex = '#' + [r, g, b].map(n => n.toString(16).padStart(2, '0')).join('');
+
+      hexValue.textContent = hex.toUpperCase();
+      rgbValue.textContent = rgb;
+      hslValue.textContent = hsl;
+    }
+
+    // Picker area click & drag
+    function handlePicker(e) {
+      e.preventDefault();
+      const rect = pickerArea.getBoundingClientRect();
+      const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+      const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+      updateColor(x, y);
+    }
+
+    pickerArea.addEventListener('mousedown', (e) => {
+      handlePicker(e);
+      const move = (ev) => handlePicker(ev);
+      document.addEventListener('mousemove', move);
+      document.addEventListener('mouseup', () => {
+        document.removeEventListener('mousemove', move);
+      }, { once: true });
+    });
+
+    pickerArea.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      handlePicker(e.touches[0]);
+    });
+
+    pickerArea.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      handlePicker(e.touches[0]);
+    });
+
+    // Hue slider
+    hueSlider.addEventListener('input', () => {
+      hue = hueSlider.value;
+      updateColor(pointer.offsetLeft, pointer.offsetTop);
+    });
+
+    // Copy HEX
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(hexValue.textContent);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => copyBtn.textContent = 'Copy HEX', 2000);
+    });
+
+    // Initial color
+    updateColor(200, 50);
+  </script>
+</body>
+</html>

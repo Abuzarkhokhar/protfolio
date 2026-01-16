@@ -1,0 +1,47 @@
+* {
+    text-decoration: darkcyan;
+}
+
+.navbar {
+    background-color: black;
+    border: .3rem solid blue;
+
+}
+
+.navdiv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+li {
+    list-style: none;
+    display: inline-block;
+}
+
+li a {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    margin-right: 25px;
+}
+.main-container{
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  overflow-x: auto;
+  scrollbar-width: thin; /* firefox */
+}
+
+.img{
+  width: 36rem;
+  flex-shrink: 0;   /* image choti nahi hogi */
+}
+@media (max-width: 768px){
+  .main-container{
+    flex-direction: column;   /* ek ke niche ek */
+  }
+  .img{
+    width: 18rem;
+  }
+}

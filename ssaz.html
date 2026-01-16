@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abuzar Portfolio - Fixed Layout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Amiri", serif; }
+        body { background: #313131; color: #fff; overflow-x: hidden; }
+
+        /* --- Navbar --- */
+        nav {
+            display: flex; justify-content: center; align-items: center;
+            height: 80px; padding: 0 5%; background: #262525; position: fixed; width: 100%; z-index: 1000;
+        }
+        .logo { position: absolute; left: 5%; color: #5DB9EE; font-size: 1.6rem; font-weight: bold; }
+        .navlist { display: flex; gap: 2.5rem; list-style: none; }
+        .navlist li a { text-decoration: none; color: #fff; text-transform: uppercase; font-size: 0.9rem; }
+
+        .checkbtn { font-size: 1.8rem; color: #fff; cursor: pointer; display: none; position: absolute; right: 5%; }
+        #check { display: none; }
+
+        /* --- Main Hero Section --- */
+        .portfolio { display: flex; min-height: 100vh; padding-top: 80px; position: relative; }
+        
+        /* Ek hi DIV mein dono ko rakhne ke liye main-info-box */
+        .main-info-box { 
+            width: 60%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            padding: 0 5%;
+            z-index: 2;
+        }
+
+        /* Icons Container with Gap */
+        .social-icons { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 25px; /* Icons ke beech ka gap */
+            margin-right: 40px; 
+        }
+        .social-icons i { 
+            color: #bbb; 
+            font-size: 1.4rem; 
+            cursor: pointer; 
+            transition: 0.3s; 
+        }
+        .social-icons i:hover { color: #5DB9EE; transform: scale(1.2); }
+
+        /* Text Content */
+        .text-content { text-align: left; }
+        .text-content h1 { font-size: clamp(2.5rem, 6vw, 4rem); color: #5DB9EE; line-height: 1.1; margin: 10px 0; }
+        
+        .btn-container { display: flex; gap: 12px; margin-top: 25px; }
+        .btn-container button { padding: 8px 20px; border-radius: 5px; border: 2px solid #5DB9EE; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .hire-btn { background: #5DB9EE; color: #313131; }
+        .view-btn { background: transparent; color: #5DB9EE; }
+
+        /* --- Circle Design --- */
+        .right-bg { width: 40%; background: linear-gradient(-45deg, #3877ff, #262525 70%); height: 100vh; position: fixed; right: 0; top: 0; z-index: 1; }
+        .design { position: absolute; top: 50%; right: 10%; transform: translateY(-50%); z-index: 3; }
+        .circle-main { 
+            width: 24rem; height: 24rem; border-radius: 50%; border: 8px solid #fff;
+            box-shadow: 0 0 30px rgba(93, 185, 238, 0.7); overflow: hidden; 
+            display: flex; align-items: flex-end; justify-content: center; background: #222;
+        }
+        .circle-main img { width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
+
+        /* --- Mobile Fix --- */
+        @media (max-width: 850px) {
+            .checkbtn { display: block; }
+            .navlist { position: fixed; width: 100%; height: 100vh; background: #262525; top: 80px; left: -100%; flex-direction: column; align-items: center; padding-top: 50px; transition: 0.5s; }
+            #check:checked ~ .navlist { left: 0; }
+
+            .portfolio { flex-direction: column; align-items: center; }
+            .main-info-box { width: 100%; flex-direction: column; text-align: center; order: 2; padding: 40px 20px; }
+            .social-icons { flex-direction: row; margin: 0 0 25px 0; gap: 30px; }
+            .text-content { text-align: center; }
+            .btn-container { justify-content: center; }
+            .design { position: relative; top: 0; right: 0; transform: none; order: 1; margin-top: 50px; }
+            .circle-main { width: 16rem; height: 16rem; }
+            .right-bg { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ABUZAR</div>
+        <input type="checkbox" id="check">
+        <label for="check" class="checkbtn"><i class="fas fa-bars"></i></label>
+        <ul class="navlist">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Work</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="project.html">Project</a></li>
+        </ul>
+    </nav>
+
+    <div class="portfolio">
+        <div class="main-info-box">
+            <div class="social-icons">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-linkedin-in"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-codepen"></i>
+            </div>
+            
+            <div class="text-content">
+                <p>Hi! I am <span style="color: #5DB9EE;">Abuzar Khokhar</span></p>
+                <h1>Web Developer.</h1>
+                <p>Creative solutions for your web needs.</p>
+                <div class="btn-container">
+                    <button class="hire-btn">Hire Me</button>
+                    <button class="view-btn">View Projects</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-bg"></div>
+
+        <div class="design">
+            <div class="circle-main">
+                <img src="Gemini_Generated_Image_y67k98y67k98y67k.png" alt="Abuzar">
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
